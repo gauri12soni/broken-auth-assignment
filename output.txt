@@ -1,0 +1,69 @@
+Authentication Debugging Assignment – Output
+
+===============================
+1. LOGIN
+POST /auth/login
+
+Request Body:
+{
+  "email": "gauri@example.com",
+  "password": "password123"
+}
+
+Response:
+{
+  "message": "OTP sent",
+  "loginSessionId": "a8mu2k"
+}
+
+===============================
+2. VERIFY OTP
+POST /auth/verify-otp
+
+Request Body:
+{
+  "loginSessionId": "a8mu2k",
+  "otp": "303757"
+}
+
+Response:
+{
+  "message": "OTP verified",
+  "sessionId": "a8mu2k"
+}
+
+===============================
+3. TOKEN GENERATION
+POST /auth/token
+
+Request:
+Cookie: session_token=a8mu2k
+
+Response:
+{
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImdhdXJpQGV4YW1wbGUuY29tIiwic2Vzc2lvbklkIjoiYThtdTJrIiwiaWF0IjoxNzczMjE5ODM5LCJleHAiOjE3NzMyMjA3Mzl9.Z5uaLjKXZSDpJuQqvMFKqzJalvufzah49JTvaU2u_f8",
+    "expires_in": 900
+}
+
+===============================
+4. ACCESS PROTECTED ROUTE
+GET /protected
+
+Request Header:
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImdhdXJpQGV4YW1wbGUuY29tIiwic2Vzc2lvbklkIjoiYThtdTJrIiwiaWF0IjoxNzczMjE5ODM5LCJleHAiOjE3NzMyMjA3Mzl9.Z5uaLjKXZSDpJuQqvMFKqzJalvufzah49JTvaU2u_f8
+
+Response:
+{
+    "message": "Access granted",
+    "user": {
+        "email": "gauri@example.com",
+        "sessionId": "a8mu2k",
+        "iat": 1773219839,
+        "exp": 1773220739
+    },
+    "success_flag": "FLAG-Z2F1cmlAZXhhbXBsZS5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ="
+}
+
+===============================
+END OF OUTPUT
+===============================
