@@ -109,3 +109,45 @@ To submit your assignment:
     *   This file must contain the terminal output of all 4 test commands (Login, Verify OTP, Get Token, Access Protected Route).
     *   Ensure the final command's output showing the `success_flag` is clearly visible in this file.
 3.  Share the link to your repository.
+
+
+---
+
+## Debugging Fixes Implemented
+
+During the debugging process, several issues were identified and fixed to make the authentication flow work correctly.
+
+### 1. Logger Middleware Issue
+
+The request logger middleware did not call `next()`, which prevented requests from reaching the route handlers.
+
+**Fix:** Added `next()` at the end of the middleware function.
+
+### 2. OTP Verification Handling
+
+Verified that the OTP comparison works correctly and ensured the session expiration logic functions as expected.
+
+### 3. Token Generation Bug
+
+The `/auth/token` endpoint was incorrectly reading session data.
+The fix was to correctly retrieve the session using the `session_token` cookie.
+
+### 4. Authentication Middleware Issue
+
+The authentication middleware validated the JWT but did not call `next()`, which prevented access to the protected route.
+
+**Fix:** Added `next()` after successful JWT verification.
+
+---
+
+## Final Result
+
+After fixing these issues, the authentication flow works correctly:
+
+1. **Login** generates a `loginSessionId` and OTP.
+2. **OTP verification** validates the OTP and sets a session cookie.
+3. **Token generation** exchanges the session cookie for a JWT access token.
+4. **Protected route access** validates the JWT and returns a success response.
+
+The final successful execution, including the **success_flag**, is recorded in the `output.txt` file.
+
